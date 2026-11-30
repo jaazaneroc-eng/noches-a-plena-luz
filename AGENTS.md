@@ -34,3 +34,4 @@ use the editor.
 - Essay media is served from `public/assets/images/` and `public/assets/audio/` by relative URL, because the author wants to swap local files by name.
 - Only one audio may play at a time: every player registers with `src/lib/audio-registry.ts` (covered by its test).
 - `/` is the aerial-map index of artists; each chapter renders alone at `/artistas/$slug`, so every artist has its own shareable page and the back button returns to the map. Pin positions are % of the map image, so the map canvas must keep the image's aspect ratio.
+- Every artist page plays its own background song from `chapter.bgm` through `src/components/essay/BackgroundMusic.tsx`, which must keep registering with the audio registry and retry playback on the first click/keydown when the browser blocks autoplay.

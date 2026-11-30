@@ -3,7 +3,11 @@
  * Para reemplazar archivos, deja tus fotos en /public/assets/images/ y tus audios en
  * /public/assets/audio/ y actualiza aquí las rutas, textos y datos técnicos.
  * Formatos de audio soportados: .mp3, .wav, .ogg
+ * La canción de Héctor Lavoe se sirve desde el almacenamiento de medios del
+ * proyecto (src/assets/el-cantante.mp3.asset.json) porque pesa más de 10 MB.
  */
+
+import lavoeBgm from "@/assets/el-cantante.mp3.asset.json";
 
 export type PhotoExif = {
   camera: string;
@@ -75,6 +79,8 @@ export type Chapter = {
   /** Galería ampliada solo para la página del capítulo (no aparece en el mapa ni en la portada). */
   gallery?: Photo[];
   audio: AudioTrack;
+  /** Canción de fondo que suena al abrir la página del artista. */
+  bgm: AudioTrack;
   video?: VideoBlock;
 };
 
@@ -205,6 +211,11 @@ export const chapters: Chapter[] = [
       title: "Ambiente sonoro — Plaza nocturna",
       description: "Murmullo de la Plaza de Armas",
     },
+    bgm: {
+      src: audio("space-oddity.mp3"),
+      title: "David Bowie — Space Oddity",
+      description: "Canción de fondo",
+    },
     video: {
       youtubeId: "KFCY2xoJIow",
       title: 'Fernando Portocarrero — "El Cazador de Astros"',
@@ -311,6 +322,11 @@ export const chapters: Chapter[] = [
       src: audio("caballete-nocturno.mp3"),
       title: "Testimonio de voz — El retratista",
       description: "Grabación de campo",
+    },
+    bgm: {
+      src: audio("dreams.mp3"),
+      title: "Fleetwood Mac — Dreams",
+      description: "Canción de fondo",
     },
     video: {
       youtubeId: "3UtkimU5n5s",
@@ -429,6 +445,11 @@ export const chapters: Chapter[] = [
       title: "Ambiente sonoro — Ritmo en la acera",
       description: "Percusión callejera",
     },
+    bgm: {
+      src: audio("esperame.mp3"),
+      title: "Armonía 10 — Espérame",
+      description: "Canción de fondo",
+    },
     video: {
       youtubeId: "aqz-KE-bpKQ",
       title: 'Carlos Antonio - "Manos Imparables"',
@@ -544,6 +565,11 @@ export const chapters: Chapter[] = [
       title: "Testimonio de voz — Canto en la vereda",
       description: "Voz y ambiente",
     },
+    bgm: {
+      src: lavoeBgm.url,
+      title: "Héctor Lavoe — El Cantante",
+      description: "Canción de fondo",
+    },
     video: {
       youtubeId: "ho92qeOIeLU",
       title: 'Luis Lugo - "La Voz Paternal"',
@@ -647,6 +673,11 @@ export const chapters: Chapter[] = [
       src: audio("ruedas-noche.ogg"),
       title: "Ambiente sonoro — Ruedas sobre piedra",
       description: "Patines en la plaza",
+    },
+    bgm: {
+      src: audio("sk8er-boi.mp3"),
+      title: "Avril Lavigne — Sk8er Boi",
+      description: "Canción de fondo",
     },
     video: {
       youtubeId: "tMi6fMegbFs",

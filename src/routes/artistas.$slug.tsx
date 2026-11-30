@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { BackToIndex } from "@/components/essay/BackToIndex";
+import { BackgroundMusic } from "@/components/essay/BackgroundMusic";
 import { ChapterSection } from "@/components/essay/ChapterSection";
 import { LightboxProvider } from "@/components/essay/Lightbox";
 import { ReadingProgress } from "@/components/essay/ReadingProgress";
@@ -43,6 +44,7 @@ function ArtistPage() {
   return (
     <LightboxProvider key={chapter.id} photos={chapter.gallery ?? chapter.photos}>
       <ReadingProgress />
+      <BackgroundMusic track={chapter.bgm} />
       <BackToIndex className="fixed left-4 top-4 z-40 sm:left-6 sm:top-6" />
 
       <main>

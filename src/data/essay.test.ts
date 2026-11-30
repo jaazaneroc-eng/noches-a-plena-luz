@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { allPhotos, chapters } from "./essay";
 
@@ -98,6 +100,38 @@ describe("Galerías ampliadas de capítulo", () => {
     expect(galleryIds.length).toBe(25);
     for (const id of galleryIds) {
       expect(allPhotos.some((p) => p.id === id)).toBe(false);
+    }
+  });
+});
+
+describe("Música de fondo por capítulo", () => {
+  it("asigna a cada artista la canción pedida", () => {
+    expect(chapters.map((c) => [c.slug, c.bgm.title])).toEqual([
+      ["porto", "David Bowie — Space Oddity"],
+      ["jean", "Fleetwood Mac — Dreams"],
+      ["carlos", "Armonía 10 — Espérame"],
+      ["lugo", "Héctor Lavoe — El Cantante"],
+      ["briss", "Avril Lavigne — Sk8er Boi"],
+    ]);
+  });
+
+  it("usa una canción distinta en cada capítulo", () => {
+    expect(new Set(chapters.map((c) => c.bgm.src)).size).toBe(chapters.length);
+  });
+
+  it("apunta a canciones que existen", () => {
+    for (const c of chapters) {
+      const src = c.bgm.src;
+      if (src.startsWith("/assets/audio/")) {
+        const name = src.replace("/assets/audio/", "");
+        const file = resolve(process.cwd(), "public/assets/audio", name);
+        expect(existsSync(file), `${c.slug}: falta ${name}`).toBe(true);
+      } else {
+        // Canción servida desde el almacenamiento de medios: su puntero debe existir.
+        const filename = src.split("/").pop() ?? "";
+        const pointer = resolve(process.cwd(), "src/assets", `${filename}.asset.json`);
+        expect(existsSync(pointer), `${c.slug}: falta el puntero de ${filename}`).toBe(true);
+      }
     }
   });
 });

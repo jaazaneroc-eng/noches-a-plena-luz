@@ -8,3 +8,4 @@
 6. [x] Tokens naranja #D95B16 + fuente display en styles.css/__root
 7. [x] Verificar en navegador (desktop + móvil) y commit
 8. [x] Apartado de videos de YouTube, uno por artista
+9. [x] Música de fondo por capítulo: una canción propia que suena al abrir la página de cada artista

@@ -18,3 +18,16 @@ Object.defineProperty(window, "matchMedia", {
     dispatchEvent: () => {},
   }),
 });
+
+// jsdom no implementa la reproducción de audio: se sustituye por no-ops para que
+// los reproductores del ensayo puedan montarse y desmontarse sin ruido.
+Object.defineProperty(HTMLMediaElement.prototype, "play", {
+  writable: true,
+  configurable: true,
+  value: () => Promise.resolve(),
+});
+Object.defineProperty(HTMLMediaElement.prototype, "pause", {
+  writable: true,
+  configurable: true,
+  value: () => {},
+});
