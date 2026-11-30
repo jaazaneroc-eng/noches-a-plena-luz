@@ -79,9 +79,23 @@ describe("Galerías ampliadas de capítulo", () => {
     ]);
   });
 
+  it("mantiene las cinco fotos de Carlos en el orden solicitado dentro de su galería", () => {
+    expect(chapters.find((c) => c.slug === "carlos")?.gallery?.map((p) => p.src)).toEqual([
+      "/assets/images/carlos_3.jpg",
+      "/assets/images/carlos_4.jpg",
+      "/assets/images/carlos_5.jpg",
+      "/assets/images/carlos_6.jpg",
+      "/assets/images/carlos_7.jpg",
+    ]);
+  });
+
+  it("conserva el video del capítulo de Carlos", () => {
+    expect(chapters.find((c) => c.slug === "carlos")?.video?.youtubeId).toBe("aqz-KE-bpKQ");
+  });
+
   it("mantiene las fotos de galería fuera del mapa y la portada", () => {
     const galleryIds = chapters.flatMap((c) => (c.gallery ?? []).map((p) => p.id));
-    expect(galleryIds.length).toBe(20);
+    expect(galleryIds.length).toBe(25);
     for (const id of galleryIds) {
       expect(allPhotos.some((p) => p.id === id)).toBe(false);
     }

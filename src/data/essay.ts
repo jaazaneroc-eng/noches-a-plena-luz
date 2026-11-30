@@ -372,6 +372,58 @@ export const chapters: Chapter[] = [
         },
       },
     ],
+    gallery: [
+      {
+        id: "carlos-3",
+        src: img("carlos_3.jpg"),
+        alt: "Músico interpreta una batería artesanal y cencerros junto a su silla de ruedas en la vereda",
+        caption:
+          "Ritmo y resistencia — El músico interpreta sus ritmos con una batería artesanal y cencerros junto a su silla de ruedas, demostrando su talento y perseverancia.",
+        width: 1616,
+        height: 1080,
+        exif: { camera: NA, lens: NA, aperture: NA, shutter: NA, iso: NA, date: NA },
+      },
+      {
+        id: "carlos-4",
+        src: img("carlos_4.jpg"),
+        alt: "Percusionista canta frente a una vitrina iluminada, enmarcado por una bicicleta desenfocada",
+        caption:
+          "Foco en la vereda — El percusionista canta con entusiasmo frente a una vitrina iluminada, mientras la bicicleta desenfocada enmarca la escena urbana.",
+        width: 1616,
+        height: 1080,
+        exif: { camera: NA, lens: NA, aperture: NA, shutter: NA, iso: NA, date: NA },
+      },
+      {
+        id: "carlos-5",
+        src: img("carlos_5.jpg"),
+        alt: "Músico concentrado dirige sus baquetas sobre la batería artesanal durante su presentación",
+        caption:
+          "La fuerza del redoble — El músico dirige sus baquetas sobre la batería con concentración, mostrando su destreza durante su presentación callejera.",
+        width: 1080,
+        height: 1616,
+        exif: { camera: NA, lens: NA, aperture: NA, shutter: NA, iso: NA, date: NA },
+      },
+      {
+        id: "carlos-6",
+        src: img("carlos_6.jpg"),
+        alt: "Artista toca su percusión artesanal junto a una caja de apoyo con un código QR",
+        caption:
+          "La caja del compás — El artista toca su percusión artesanal junto a una caja de apoyo con código QR, integrando la música callejera con los pagos digitales.",
+        width: 1080,
+        height: 1616,
+        exif: { camera: NA, lens: NA, aperture: NA, shutter: NA, iso: NA, date: NA },
+      },
+      {
+        id: "carlos-7",
+        src: img("carlos_7.jpg"),
+        alt: "Vista cenital de la batería artesanal adaptada del músico junto a su silla de ruedas",
+        caption:
+          "Ritmo desde arriba — Desde una vista cenital, se observa la batería artesanal adaptada del músico junto a su silla de ruedas.",
+        width: 1616,
+        height: 1080,
+        exif: { camera: NA, lens: NA, aperture: NA, shutter: NA, iso: NA, date: NA },
+      },
+    ],
     audio: {
       src: audio("percusion-acera.mp3"),
       title: "Ambiente sonoro — Ritmo en la acera",
