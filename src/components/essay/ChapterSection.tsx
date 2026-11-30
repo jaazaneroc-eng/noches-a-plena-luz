@@ -1,5 +1,4 @@
 import type { Chapter, Photo } from "@/data/essay";
-import { AudioPlayer } from "./AudioPlayer";
 import { PhotoFigure } from "./PhotoFigure";
 import { Reveal } from "./Reveal";
 import { YouTubeEmbed } from "./YouTubeEmbed";
@@ -90,10 +89,6 @@ export function ChapterSection({ chapter }: { chapter: Chapter }) {
       <div className="mt-14 md:mt-20">
         <Gallery chapter={chapter} />
       </div>
-
-      <Reveal className="reading mt-8 md:mt-10">
-        <AudioPlayer track={chapter.audio} />
-      </Reveal>
 
       {chapter.quote && (
         <Reveal className="reading mt-20 md:mt-24">

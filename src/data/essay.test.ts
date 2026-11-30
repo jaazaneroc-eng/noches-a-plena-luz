@@ -115,6 +115,12 @@ describe("Música de fondo por capítulo", () => {
     ]);
   });
 
+  it("ningún capítulo conserva una cápsula de sonido de ambiente", () => {
+    for (const c of chapters) {
+      expect("audio" in c).toBe(false);
+    }
+  });
+
   it("usa una canción distinta en cada capítulo", () => {
     expect(new Set(chapters.map((c) => c.bgm.src)).size).toBe(chapters.length);
   });

@@ -78,7 +78,6 @@ export type Chapter = {
   photos: [Photo, Photo];
   /** Galería ampliada solo para la página del capítulo (no aparece en el mapa ni en la portada). */
   gallery?: Photo[];
-  audio: AudioTrack;
   /** Canción de fondo que suena al abrir la página del artista. */
   bgm: AudioTrack;
   video?: VideoBlock;
@@ -206,11 +205,6 @@ export const chapters: Chapter[] = [
         exif: { camera: NA, lens: NA, aperture: NA, shutter: NA, iso: NA, date: NA },
       },
     ],
-    audio: {
-      src: audio("plaza-nocturna.mp3"),
-      title: "Ambiente sonoro — Plaza nocturna",
-      description: "Murmullo de la Plaza de Armas",
-    },
     bgm: {
       src: audio("space-oddity.mp3"),
       title: "David Bowie — Space Oddity",
@@ -318,11 +312,6 @@ export const chapters: Chapter[] = [
         exif: { camera: NA, lens: NA, aperture: NA, shutter: NA, iso: NA, date: NA },
       },
     ],
-    audio: {
-      src: audio("caballete-nocturno.mp3"),
-      title: "Testimonio de voz — El retratista",
-      description: "Grabación de campo",
-    },
     bgm: {
       src: audio("dreams.mp3"),
       title: "Fleetwood Mac — Dreams",
@@ -440,11 +429,6 @@ export const chapters: Chapter[] = [
         exif: { camera: NA, lens: NA, aperture: NA, shutter: NA, iso: NA, date: NA },
       },
     ],
-    audio: {
-      src: audio("percusion-acera.mp3"),
-      title: "Ambiente sonoro — Ritmo en la acera",
-      description: "Percusión callejera",
-    },
     bgm: {
       src: audio("esperame.mp3"),
       title: "Armonía 10 — Espérame",
@@ -560,11 +544,6 @@ export const chapters: Chapter[] = [
         exif: { camera: NA, lens: NA, aperture: NA, shutter: NA, iso: NA, date: NA },
       },
     ],
-    audio: {
-      src: audio("canto-pasos.mp3"),
-      title: "Testimonio de voz — Canto en la vereda",
-      description: "Voz y ambiente",
-    },
     bgm: {
       src: lavoeBgm.url,
       title: "Héctor Lavoe — El Cantante",
@@ -669,11 +648,6 @@ export const chapters: Chapter[] = [
         exif: { camera: NA, lens: NA, aperture: NA, shutter: NA, iso: NA, date: NA },
       },
     ],
-    audio: {
-      src: audio("ruedas-noche.ogg"),
-      title: "Ambiente sonoro — Ruedas sobre piedra",
-      description: "Patines en la plaza",
-    },
     bgm: {
       src: audio("sk8er-boi.mp3"),
       title: "Avril Lavigne — Sk8er Boi",
