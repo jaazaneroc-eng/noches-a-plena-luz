@@ -91,8 +91,8 @@ describe("Galerías ampliadas de capítulo", () => {
     ]);
   });
 
-  it("conserva el video del capítulo de Carlos", () => {
-    expect(chapters.find((c) => c.slug === "carlos")?.video?.youtubeId).toBe("aqz-KE-bpKQ");
+  it("usa el video real de Carlos Antonio, no el de muestra", () => {
+    expect(chapters.find((c) => c.slug === "carlos")?.video?.youtubeId).toBe("gY8twISp1KQ");
   });
 
   it("mantiene las fotos de galería fuera del mapa y la portada", () => {

@@ -435,7 +435,7 @@ export const chapters: Chapter[] = [
       description: "Canción de fondo",
     },
     video: {
-      youtubeId: "aqz-KE-bpKQ",
+      youtubeId: "gY8twISp1KQ",
       title: 'Carlos Antonio - "Manos Imparables"',
       poster: img("carlos_2.jpg"),
     },
