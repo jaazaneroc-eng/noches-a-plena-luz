@@ -5,7 +5,6 @@ import { GalleryStrip } from "@/components/essay/GalleryStrip";
 import { Hero } from "@/components/essay/Hero";
 import { LightboxProvider } from "@/components/essay/Lightbox";
 import { MapIndex } from "@/components/essay/MapIndex";
-import { VideoSection } from "@/components/essay/VideoSection";
 import { essay } from "@/data/essay";
 
 export const Route = createFileRoute("/")({
@@ -31,7 +30,6 @@ function Index() {
         <GalleryStrip />
       </LightboxProvider>
       <main>
-        <VideoSection />
         <ChronicleWall />
         <EssayIntro />
       </main>
