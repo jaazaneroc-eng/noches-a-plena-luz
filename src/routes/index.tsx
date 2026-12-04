@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ChronicleWall } from "@/components/essay/ChronicleWall";
 import { EssayFooter, EssayIntro } from "@/components/essay/EssayHeader";
+import { Farewell } from "@/components/essay/Farewell";
 import { GalleryStrip } from "@/components/essay/GalleryStrip";
 import { Hero } from "@/components/essay/Hero";
 import { LightboxProvider } from "@/components/essay/Lightbox";
@@ -33,6 +34,7 @@ function Index() {
         <ChronicleWall />
         <EssayIntro />
       </main>
+      <Farewell />
       <EssayFooter />
     </>
   );
