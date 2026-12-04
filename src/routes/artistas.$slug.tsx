@@ -40,6 +40,7 @@ function ArtistPage() {
   const chapter = Route.useLoaderData();
   const i = chapters.findIndex((c) => c.slug === chapter.slug);
   const next = chapters[(i + 1) % chapters.length]!;
+  const isLast = i === chapters.length - 1;
 
   return (
     <LightboxProvider key={chapter.id} photos={chapter.gallery ?? chapter.photos}>
@@ -56,15 +57,27 @@ function ArtistPage() {
         className="reading flex flex-col gap-4 border-t border-border pb-24 pt-10 sm:flex-row sm:items-center sm:justify-between"
       >
         <BackToIndex className="self-start" />
-        <Link
-          to="/artistas/$slug"
-          params={{ slug: next.slug }}
-          viewTransition
-          className="block-hover group -mx-2 inline-flex items-center gap-2 self-start px-2 py-1.5 text-sm text-muted-foreground hover:text-foreground sm:self-auto"
-        >
-          Siguiente: <span className="text-foreground">{next.artist.name}</span>
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-        </Link>
+        {isLast ? (
+          <Link
+            to="/"
+            hash="despedida"
+            viewTransition
+            className="block-hover group -mx-2 inline-flex items-center gap-2 self-start px-2 py-1.5 text-sm text-muted-foreground hover:text-foreground sm:self-auto"
+          >
+            Siguiente: <span className="text-foreground">la despedida</span>
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        ) : (
+          <Link
+            to="/artistas/$slug"
+            params={{ slug: next.slug }}
+            viewTransition
+            className="block-hover group -mx-2 inline-flex items-center gap-2 self-start px-2 py-1.5 text-sm text-muted-foreground hover:text-foreground sm:self-auto"
+          >
+            Siguiente: <span className="text-foreground">{next.artist.name}</span>
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        )}
       </nav>
     </LightboxProvider>
   );

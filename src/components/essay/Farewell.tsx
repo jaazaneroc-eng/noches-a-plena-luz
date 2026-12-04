@@ -9,8 +9,9 @@ import { Reveal } from "./Reveal";
 export function Farewell() {
   return (
     <section
+      id="despedida"
       aria-labelledby="despedida-title"
-      className="relative overflow-hidden border-t border-border"
+      className="relative scroll-mt-16 overflow-hidden border-t border-border"
     >
       {/* Resplandor de farol sobre el cierre */}
       <div
