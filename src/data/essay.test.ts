@@ -6,11 +6,11 @@ import { allPhotos, chapters } from "./essay";
 describe("Mapa de artistas", () => {
   it("tiene un marcador por artista, en orden y con el color pedido", () => {
     expect(chapters.map((c) => [c.artist.name, c.pin.color])).toEqual([
-      ["Fernando Portocarrero", "#3E2B22"],
       ["Jean Carlo", "#388E3C"],
-      ["Carlos Antonio", "#6D4C41"],
-      ["Luis Lugo", "#E65100"],
+      ["Fernando Portocarrero", "#3E2B22"],
       ["Priss Azabache", "#7B1FA2"],
+      ["Luis Lugo", "#E65100"],
+      ["Carlos Antonio", "#6D4C41"],
     ]);
   });
 
@@ -107,11 +107,11 @@ describe("Galerías ampliadas de capítulo", () => {
 describe("Música de fondo por capítulo", () => {
   it("asigna a cada artista la canción pedida", () => {
     expect(chapters.map((c) => [c.slug, c.bgm.title])).toEqual([
-      ["porto", "David Bowie — Space Oddity"],
       ["jean", "Fleetwood Mac — Dreams"],
-      ["carlos", "Armonía 10 — Espérame"],
-      ["lugo", "Héctor Lavoe — El Cantante"],
+      ["porto", "David Bowie — Space Oddity"],
       ["briss", "Avril Lavigne — Sk8er Boi"],
+      ["lugo", "Héctor Lavoe — El Cantante"],
+      ["carlos", "Armonía 10 — Espérame"],
     ]);
   });
 
